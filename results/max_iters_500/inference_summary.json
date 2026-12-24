@@ -1,0 +1,8 @@
+{
+  "grasps": 10,
+  "episodes": 10,
+  "successes": 8,
+  "success_rate": "8/10",
+  "success_rate_value": 0.8,
+  "mean_reward_inference": 1355.08
+}

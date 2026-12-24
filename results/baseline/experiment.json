@@ -1,0 +1,31 @@
+{
+  "exp_name": "baseline",
+  "profile": null,
+  "profile_title": null,
+  "code_change": null,
+  "env_overrides": {},
+  "algorithm_overrides": {},
+  "env_name": "PandaPickCube",
+  "device": "cuda:0",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "save_interval": 50,
+  "seed": 1,
+  "env_impl": "jax",
+  "episode_length": 150,
+  "observation_size": 66,
+  "action_size": 8,
+  "reward_scales": {
+    "box_target": 8.0,
+    "gripper_box": 4.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 0.3
+  },
+  "learning_rate": 0.001,
+  "resumed_from": "logs/baseline/model_600.pt",
+  "elapsed_seconds": 5459.0,
+  "elapsed_seconds_part1": 3279.0,
+  "elapsed_seconds_part2": 2180.0,
+  "nan_rewards_zeroed": 1,
+  "note": "Обучение шло в два отрезка: 0-612 (упало на NaN), resume с model_600 до 1000; суммарное время 5459 с; итерации 600-612 пересчитаны после resume."
+}

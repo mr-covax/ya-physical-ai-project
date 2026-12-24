@@ -1,0 +1,6 @@
+experiment,profile,code_change,command,num_envs,max_iters,learning_rate_start,final_mean_reward,delta_mean_reward,success_rate,delta_sr,grasps,inference_mean_reward,training_seconds,training_minutes,nan_rewards_zeroed
+baseline,,,python3 train.py --exp_name baseline,4096,1001,0.001,1377.21,,10/10,,10,1512.64,5459.0,91.0,1
+max_iters_500,,,python3 train.py --max_iters 500 --exp_name max_iters_500,4096,500,0.001,1240.85,-136.36,8/10,-2,10,1355.08,2692.4,44.9,0
+box_target_strong,box_target_strong,env_cfg.reward_config.scales.box_target = 40.0,python3 train.py --profile box_target_strong --exp_name box_target_strong,4096,1001,0.001,838.97,-538.24,0/10,-10,0,470.66,5331.1,88.9,0
+qpos_strong,qpos_strong,env_cfg.reward_config.scales.robot_target_qpos = 30.0,python3 train.py --profile qpos_strong --exp_name qpos_strong,4096,1001,0.001,4538.3,3161.09,0/10,-10,0,106.91,4690.2,78.2,0
+learning_rate_3e4,learning_rate_3e4,"cfg_dict[""algorithm""][""learning_rate""] = 3e-4",python3 train.py --profile learning_rate_3e4 --exp_name learning_rate_3e4,4096,1001,0.0003,1388.67,11.46,10/10,0,10,1508.35,5337.0,89.0,0

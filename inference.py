@@ -52,6 +52,9 @@ def parse_args() -> argparse.Namespace:
                         help="Стандартное отклонение гауссовского шума, "
                              "добавляемого к наблюдениям на каждом шаге "
                              "(имитация шума сенсоров; по умолчанию 0.0 — без шума)")
+    parser.add_argument("--headless", action="store_true",
+                        help="Без визуализации и записи видео: только прогон эпизодов "
+                             "и расчёт метрик (удобно для автоматического замера SR)")
     return parser.parse_args()
 
 
@@ -254,6 +257,39 @@ def run_interactive(env, policy, args, env_cfg, is_dict_obs):
               f"средняя награда {mean_reward:.2f}")
 
 
+def run_headless(env, policy, args, env_cfg, is_dict_obs):
+    """Прогон эпизодов без рендера — для автоматического замера success rate."""
+    jit_reset = jax.jit(env.reset)
+    jit_step = jax.jit(env.step)
+
+    grasps = 0
+    successes = 0
+    total_rewards = []
+    for ep in range(args.episodes):
+        rng = jax.random.PRNGKey(args.seed + ep)
+        _, total_reward, grasped, success, final_pos_err = rollout_single_episode(
+            env, policy, rng, env_cfg.episode_length, is_dict_obs,
+            jit_reset=jit_reset, jit_step=jit_step,
+            cube_x=args.cube_x, cube_y=args.cube_y,
+            obs_noise=args.obs_noise,
+        )
+        grasps += int(grasped)
+        successes += int(success)
+        total_rewards.append(total_reward)
+        grasp_mark = "✔" if grasped else "✘"
+        success_mark = "✔" if success else "✘"
+        print(f"  Эпизод {ep + 1}/{args.episodes}: "
+              f"reward = {total_reward:.2f}, захват: {grasp_mark}, "
+              f"успех: {success_mark} (расстояние до цели = {final_pos_err:.3f} м, threshold = {SUCCESS_THRESHOLD:.2f} м)")
+
+    if total_rewards:
+        n = len(total_rewards)
+        mean_reward = sum(total_rewards) / n
+        print(f"\nИтого: захватов {grasps}/{n}, "
+              f"success rate = {successes}/{n}, "
+              f"средняя награда {mean_reward:.2f}")
+
+
 def run_record(env, policy, args, env_cfg, is_dict_obs, record_path: str):
     """Запись видео в mp4 через imageio."""
     import imageio.v3 as iio
@@ -318,8 +354,13 @@ def main():
     print(f"Эпизодов: {args.episodes}")
     print()
 
+    if args.record is not None and args.headless:
+        raise SystemExit("Флаги --record и --headless нельзя использовать одновременно.")
+
     if args.record is not None:
         run_record(env, policy, args, env_cfg, is_dict_obs, args.record)
+    elif args.headless:
+        run_headless(env, policy, args, env_cfg, is_dict_obs)
     else:
         run_interactive(env, policy, args, env_cfg, is_dict_obs)
 

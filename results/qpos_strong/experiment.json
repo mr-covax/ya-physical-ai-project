@@ -1,0 +1,30 @@
+{
+  "exp_name": "qpos_strong",
+  "profile": "qpos_strong",
+  "profile_title": "Усиление вспомогательной компоненты robot_target_qpos (x100)",
+  "code_change": "env_cfg.reward_config.scales.robot_target_qpos = 30.0",
+  "env_overrides": {
+    "reward_config.scales.robot_target_qpos": 30.0
+  },
+  "algorithm_overrides": {},
+  "env_name": "PandaPickCube",
+  "device": "cuda:0",
+  "num_envs": 4096,
+  "max_iters": 1001,
+  "save_interval": 50,
+  "seed": 1,
+  "env_impl": "jax",
+  "episode_length": 150,
+  "observation_size": 66,
+  "action_size": 8,
+  "reward_scales": {
+    "box_target": 8.0,
+    "gripper_box": 4.0,
+    "no_floor_collision": 0.25,
+    "robot_target_qpos": 30.0
+  },
+  "learning_rate": 0.001,
+  "resumed_from": null,
+  "elapsed_seconds": 4690.2,
+  "nan_rewards_zeroed": 0
+}
